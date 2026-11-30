@@ -1,13 +1,11 @@
+<p align="center"><img src="https://raw.githubusercontent.com/wielorzeczownik/pepito-client/main/assets/logo.svg" alt="pepito-client logo" height="200"/></p>
+
 <h1 align="center">pepito-client</h1>
 
 <p align="center">
   <a href="https://crates.io/crates/pepito-client"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/crates/v/pepito-client?style=flat-square&labelColor=2d333b&color=3fb950"/><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/crates/v/pepito-client?style=flat-square&color=2ea043"/><img src="https://img.shields.io/crates/v/pepito-client?style=flat-square&labelColor=2d333b&color=3fb950" alt="crates.io"/></picture></a> <a href="https://docs.rs/pepito-client"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/docsrs/pepito-client?style=flat-square&labelColor=2d333b&color=3fb950"/><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/docsrs/pepito-client?style=flat-square&color=2ea043"/><img src="https://img.shields.io/docsrs/pepito-client?style=flat-square&labelColor=2d333b&color=3fb950" alt="docs.rs"/></picture></a> <a href="https://github.com/wielorzeczownik/pepito-client/blob/main/LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/License-MIT-3fb950?style=flat-square&labelColor=2d333b"/><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/License-MIT-2ea043?style=flat-square"/><img src="https://img.shields.io/badge/License-MIT-3fb950?style=flat-square&labelColor=2d333b" alt="License: MIT"/></picture></a>
   <br/>
   <img src="https://img.shields.io/badge/Rust-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust"/>
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/wielorzeczownik/pepito-client/main/assets/logo.svg" alt="pepito-client logo" width="200" />
 </p>
 
 A [Pepito API](https://github.com/Clement87/Pepito-API) client. It parses the SSE stream, tracks whether the cat is in or out, drops repeats after a reconnect, caches the status with its age, watches the heartbeat and computes statistics from the [Pepito-data](https://github.com/Clement87/Pepito-data) archive.

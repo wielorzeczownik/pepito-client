@@ -62,7 +62,7 @@
     },
     "require-dev": {
         "laravel/pint": "1.30.4",
-        "nyholm/psr7": "1.8.2",
+        "nyholm/psr7": "1.8.3",
         "phpunit/phpunit": "11.5.58"
     },
     "suggest": {

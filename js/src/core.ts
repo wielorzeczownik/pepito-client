@@ -84,9 +84,9 @@ export class Tracker {
   #lastHeartbeat: number | undefined;
   #countIn = 0;
   #countOut = 0;
-  /*
-   * Unfinished line carried between stream chunks.
-   */
+  /**
+  Unfinished line carried between stream chunks.
+  */
   #buffer = '';
 
   /**

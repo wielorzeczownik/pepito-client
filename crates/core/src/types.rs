@@ -100,21 +100,19 @@ impl State {
       State::Unknown => "unknown",
     }
   }
-}
 
-impl fmt::Display for State {
-  fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-    formatter.write_str(self.as_str())
-  }
-}
-
-impl State {
   #[must_use]
   pub fn since(self) -> Option<i64> {
     match self {
       State::Home { since } | State::Away { since } => Some(since),
       State::Unknown => None,
     }
+  }
+}
+
+impl fmt::Display for State {
+  fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+    formatter.write_str(self.as_str())
   }
 }
 

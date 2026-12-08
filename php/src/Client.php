@@ -45,7 +45,6 @@ final class Client implements LoggerAwareInterface
     /** PSR-14, used by `watch()`. */
     private ?EventDispatcherInterface $events = null;
 
-    /** PSR-3. */
     private ?LoggerInterface $logger = null;
 
     /** PSR-16, used instead of files. */
@@ -136,17 +135,12 @@ final class Client implements LoggerAwareInterface
 
     private function now(): int
     {
-        return $this->clock !== null ? $this->clock->now()->getTimestamp() : time();
+        return $this->clock?->now()->getTimestamp() ?? time();
     }
 
-    /**
-     * Dispatches an event through PSR-14, if anyone supplied a dispatcher.
-     */
     private function dispatch(Update $update): void
     {
-        if ($this->events !== null) {
-            $this->events->dispatch($update);
-        }
+        $this->events?->dispatch($update);
     }
 
     /**
@@ -225,9 +219,7 @@ final class Client implements LoggerAwareInterface
 
     private function log(string $message): void
     {
-        if ($this->logger !== null) {
-            $this->logger->warning($message, ['component' => 'pepito']);
-        }
+        $this->logger?->warning($message, ['component' => 'pepito']);
     }
 
     /**
@@ -235,10 +227,10 @@ final class Client implements LoggerAwareInterface
      *
      * @return array{
      *     state: string,
-     *     since: int,
-     *     last: array{way: string, img?: string},
-     *     age: int,
-     *     heartbeat_age: int,
+     *     since: int|null,
+     *     last: array{way: string, time: int, img?: string}|null,
+     *     age: int|null,
+     *     heartbeat_age: int|null,
      *     healthy: bool,
      *     count_in: int,
      *     count_out: int,
@@ -335,8 +327,8 @@ final class Client implements LoggerAwareInterface
             if ($stopped) {
                 return;
             }
-            $this->log('stream broke, retrying in '.$backoff.' s');
             $backoff = $connected ? 1 : min($backoff * 2, $maxBackoff);
+            $this->log('stream broke, retrying in '.$backoff.' s');
             sleep($backoff);
         }
     }

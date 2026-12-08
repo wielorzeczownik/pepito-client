@@ -111,7 +111,7 @@ pub unsafe extern "C" fn pepito_history_stats(json: *const c_char) -> *mut c_cha
 
 /// The archive normalized to the same events as the live stream
 ///
-/// The result is large (hundreds of thousands of entries) and meant for timelines.
+/// The result is large (tens of thousands of entries) and meant for timelines.
 ///
 /// # Safety
 ///

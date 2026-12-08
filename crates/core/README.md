@@ -62,3 +62,9 @@ let stats = pepito_client::history::stats(&sightings);
 An outing is the last `out` before an `in`. When the archive has several `out` in a row (a return got lost), the extra ones count as `unpaired`.
 
 This is one of three packages built from the same repository. See the [main README](https://github.com/wielorzeczownik/pepito-client#readme) for how they fit together.
+
+## Disclaimer
+
+Not official and not affiliated with the Pepito API or its author. If the API changes, this will stop working until it's fixed here.
+
+The cat in the logo is the `cat` icon from [Font Awesome Free](https://fontawesome.com) by Fonticons, Inc., licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was mirrored, scaled, cropped and recolored.

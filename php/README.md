@@ -85,3 +85,9 @@ On install, a Composer plugin downloads the prebuilt library for your platform f
 If the extension or the library is missing you get a `LibraryNotFoundException`. It doesn't fall back to the plain PHP version. Snapshots are the same in both, so either one restores what the other saved.
 
 This is one of three packages built from the same repository. See the [main README](https://github.com/wielorzeczownik/pepito-client#readme) for how they fit together.
+
+## Disclaimer
+
+Not official and not affiliated with the Pepito API or its author. If the API changes, this will stop working until it's fixed here.
+
+The cat in the logo is the `cat` icon from [Font Awesome Free](https://fontawesome.com) by Fonticons, Inc., licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was mirrored, scaled, cropped and recolored.

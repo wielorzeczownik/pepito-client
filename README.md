@@ -65,4 +65,4 @@ cargo install wasm-bindgen-cli --version 0.2.130
 
 Not official and not affiliated with the Pepito API or its author. If the API changes, this will stop working until it's fixed here.
 
-The cat in the logo is from [Font Awesome Free](https://fontawesome.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The cat in the logo is the `cat` icon from [Font Awesome Free](https://fontawesome.com) by Fonticons, Inc., licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was mirrored, scaled, cropped and recolored.

@@ -5,6 +5,27 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.16](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.15...v3.2.16) - 2026-12-08
+
+### CI/CD
+
+- Update dependency prettier to v3.10.2 (#111) ([a7524c8](https://github.com/wielorzeczownik/pepito-client/commit/a7524c8b8ed4e15cd83de59d20d1817e479700e9))
+- Update anchore/sbom-action action to v0.24.4 (#110) ([afa7b79](https://github.com/wielorzeczownik/pepito-client/commit/afa7b79738850a59d7e5f6b130d67086cda4bfa8))
+- Update taiki-e/install-action action to v2.90.11 (#112) ([27b3074](https://github.com/wielorzeczownik/pepito-client/commit/27b3074e25d9f2486d76665c788fef31d779f55e))
+- Update taiki-e/setup-cross-toolchain-action action to v1.43.1 (#115) ([c3ee309](https://github.com/wielorzeczownik/pepito-client/commit/c3ee3099bf3f03c6574a4d1d3d850932efb965f8))
+- Update dtolnay/rust-toolchain digest to 3900882 (#89) ([69492ca](https://github.com/wielorzeczownik/pepito-client/commit/69492ca5e2dac5c362777bcf7cb14ce03eaf6761))
+
+### Dependencies
+
+- Lock file maintenance (#116) ([e84c6b6](https://github.com/wielorzeczownik/pepito-client/commit/e84c6b6c27f4aeffe7044cab7418c6091f282c83))
+- Update dependency eslint to v10.16.0 (#113) ([60d0f35](https://github.com/wielorzeczownik/pepito-client/commit/60d0f3579f75c06f3368c8efeb09a42eecd12d1f))
+- Update dependency vite to v8.4.1 (#109) ([0699162](https://github.com/wielorzeczownik/pepito-client/commit/0699162cda773a30241394c48bd95aff21c67d46))
+- Update dependency eslint-config-prettier to v10.1.9 (#108) ([5801e6e](https://github.com/wielorzeczownik/pepito-client/commit/5801e6e4ea8c7a714c973d5d72eebbd719a723fb))
+
+### Miscellaneous
+
+- Ship LICENSE in every package, credit the logo icon and small fixes (#119) ([2f327c8](https://github.com/wielorzeczownik/pepito-client/commit/2f327c82d03f33d7e43964543dec86d14cba1179))
+
 ## [3.2.15](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.14...v3.2.15) - 2026-12-08
 
 ### Security

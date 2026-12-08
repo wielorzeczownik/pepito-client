@@ -5,6 +5,34 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.15](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.14...v3.2.15) - 2026-12-08
+
+### Security
+
+- Update rust crate serde_json to v1.0.157 [security] (#118) ([a941df6](https://github.com/wielorzeczownik/pepito-client/commit/a941df6c0943d1b3d1cdf3664ef67a131fcfe997))
+
+### Documentation
+
+- Title-case package names ([aad5e92](https://github.com/wielorzeczownik/pepito-client/commit/aad5e923120a630677a1e30e64328eef87e79edf))
+- Title-case project name ([3c42e71](https://github.com/wielorzeczownik/pepito-client/commit/3c42e718ace45c14f565698f4ccb5a20e53613c3))
+- Link tech badges to their homepages ([3fbb95d](https://github.com/wielorzeczownik/pepito-client/commit/3fbb95d62366622053dba0eddad7ee89ce93768b))
+- Move logo above title and tidy badges ([ef7baef](https://github.com/wielorzeczownik/pepito-client/commit/ef7baeffe7bc2d58737d32d53d93e8937e6700b7))
+
+### CI/CD
+
+- Run label and assign on pull_request now that pull_request_target is blocked (#117) ([2679495](https://github.com/wielorzeczownik/pepito-client/commit/2679495504bcb167bc389071956b10debf5525a9))
+- Update davidanson/markdownlint-cli2-action action to v25.1.0 (#107) ([3be913c](https://github.com/wielorzeczownik/pepito-client/commit/3be913c7cf561b08c8b78d1a52b5e3f28450e960))
+- Update taiki-e/install-action action to v2.90.8 (#104) ([4123d4f](https://github.com/wielorzeczownik/pepito-client/commit/4123d4fa70c01a6e446a7b1a31f15aed1303948b))
+
+### Dependencies
+
+- Update dependency vite to v8.4.0 (#106) ([b469a2b](https://github.com/wielorzeczownik/pepito-client/commit/b469a2b8305d88687c0ed549d289375e445476f6))
+- Update dependency typescript-eslint to v8.74.0 (#105) ([d2c20b2](https://github.com/wielorzeczownik/pepito-client/commit/d2c20b2d1f297ca139e13c8fa690a3e3e8e4671c))
+- Update dependency vitest to v5.1.2 (#103) ([b378aad](https://github.com/wielorzeczownik/pepito-client/commit/b378aada174ff04805288cb307c3e8e4a932fdd1))
+- Update dependency nyholm/psr7 to v1.8.3 (#102) ([0e556eb](https://github.com/wielorzeczownik/pepito-client/commit/0e556eb65287649edcf521b12ddbc83ed6b36efc))
+- Update dependency eslint-plugin-sonarjs to v4.2.3 (#101) ([1832db5](https://github.com/wielorzeczownik/pepito-client/commit/1832db5193f6f656d00e01682bb069f8416a20d3))
+- Update dependency @types/node to v26.6.11 (#100) ([481bbe7](https://github.com/wielorzeczownik/pepito-client/commit/481bbe73c12db7136b25d3d6c0070b58cf201196))
+
 ## [3.2.14](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.13...v3.2.14) - 2026-11-25
 
 ### Refactoring

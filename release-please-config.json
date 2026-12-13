@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "include-component-in-tag": false,
+  "pull-request-title-pattern": "chore(release): v${version}",
+  "draft": true,
+  "force-tag-creation": true,
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "changelog-sections": [
+        {
+          "type": "feat",
+          "section": "Added"
+        },
+        {
+          "type": "fix",
+          "section": "Fixed"
+        },
+        {
+          "type": "perf",
+          "section": "Changed"
+        },
+        {
+          "type": "revert",
+          "section": "Removed"
+        }
+      ],
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "Cargo.toml",
+          "jsonpath": "$.workspace.package.version"
+        },
+        {
+          "type": "toml",
+          "path": "Cargo.toml",
+          "jsonpath": "$.workspace.dependencies.pepito-client.version"
+        },
+        {
+          "type": "toml",
+          "path": "Cargo.lock",
+          "jsonpath": "$.package[?(@.name==\"pepito-client\" || @.name==\"pepito-ffi\" || @.name==\"pepito-wasm\")].version"
+        },
+        {
+          "type": "json",
+          "path": "js/package.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "js/package-lock.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "js/package-lock.json",
+          "jsonpath": "$.packages[\"\"].version"
+        }
+      ],
+      "exclude-paths": [
+        ".github",
+        "assets",
+        ".editorconfig",
+        ".gitattributes",
+        ".gitignore",
+        ".markdownlint.json",
+        ".prettierignore",
+        ".prettierrc",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "README.md",
+        "SECURITY.md",
+        "renovate.json",
+        "pint.json",
+        "phpunit.xml",
+        "rustfmt.toml"
+      ]
+    }
+  }
+}

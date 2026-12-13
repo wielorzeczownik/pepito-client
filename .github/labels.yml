@@ -1,0 +1,9 @@
+- name: rust
+  color: '#dea584'
+  description: Rust core (crates/)
+- name: js
+  color: '#f1e05a'
+  description: JS/TS binding (js/)
+- name: php
+  color: '#4f5d95'
+  description: PHP binding (php/)

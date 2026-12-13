@@ -1,0 +1,21 @@
+sync-labels: true
+autolabeler:
+  - labels: [documentation]
+    files: ['**/*.md']
+  - labels: [ci]
+    files: ['.github/workflows/**']
+  - labels: [tests]
+    files: ['tests/**']
+  - labels: [rust]
+    files:
+      ['crates/**', 'Cargo.toml', 'Cargo.lock', 'rustfmt.toml', 'cbindgen.toml']
+  - labels: [js]
+    files: ['js/**']
+  - labels: [php]
+    files: ['php/**', 'composer.json', 'composer.lock', 'pint.json']
+  - labels: [enhancement]
+    title: ['/^feat(\(.*\))?!?:/']
+  - labels: [bug]
+    title: ['/^fix(\(.*\))?!?:/']
+  - labels: [breaking change]
+    title: ['/^[a-z]+(\(.*\))?!:/']

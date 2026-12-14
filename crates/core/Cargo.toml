@@ -31,7 +31,7 @@ futures-util = { version = "0.3.34", default-features = false, features = [
 # Timers that tick on wasm32
 futures-timer = { version = "3.0.3", features = ["wasm-bindgen"], optional = true }
 # Reconnect warnings
-log = { version = "0.4.34", optional = true }
+log = { version = "0.4.35", optional = true }
 
 [features]
 default = []

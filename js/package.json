@@ -59,7 +59,7 @@
     "fix": "eslint --fix src tests scripts examples && prettier --write ."
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-simple-import-sort": "14.0.0",

@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.2.17](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.16...v3.2.17) (2026-12-14)
+
+
+### Fixed
+
+* **deps:** update rust crate futures-timer to 3.0.4 ([#127](https://github.com/wielorzeczownik/pepito-client/issues/127)) ([8fdb075](https://github.com/wielorzeczownik/pepito-client/commit/8fdb075a46047804ebef3374bc577668f8922224))
+* **deps:** update rust crate jiff to 1.1.1 ([#128](https://github.com/wielorzeczownik/pepito-client/issues/128)) ([612b13c](https://github.com/wielorzeczownik/pepito-client/commit/612b13c6e048477a6d3949d0957d417ed687d395))
+* **deps:** update rust crate js-sys to 0.3.107 ([#129](https://github.com/wielorzeczownik/pepito-client/issues/129)) ([e674232](https://github.com/wielorzeczownik/pepito-client/commit/e674232d30aa8f384cc76dfbb9c428b0289e97c3))
+* **deps:** update rust crate log to 0.4.35 ([#130](https://github.com/wielorzeczownik/pepito-client/issues/130)) ([51ddc74](https://github.com/wielorzeczownik/pepito-client/commit/51ddc746e1d71712f554532780090604e9c2e394))
+* **deps:** update rust crate serde_json to 1.0.157 ([#131](https://github.com/wielorzeczownik/pepito-client/issues/131)) ([4f8305e](https://github.com/wielorzeczownik/pepito-client/commit/4f8305e1aa1efc02c26ae15d61646b2c8f2e2e0d))
+
 ## [3.2.16](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.15...v3.2.16) (2026-12-08)
 
 ### Fixed

@@ -39,7 +39,7 @@
         {
           "type": "toml",
           "path": "Cargo.lock",
-          "jsonpath": "$.package[?(@.name==\"pepito-client\" || @.name==\"pepito-ffi\" || @.name==\"pepito-wasm\")].version"
+          "jsonpath": "$.package[?(@.name.value==\"pepito-client\" || @.name.value==\"pepito-ffi\" || @.name.value==\"pepito-wasm\")].version"
         },
         {
           "type": "json",

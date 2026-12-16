@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.18](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.17...v3.2.18) (2026-12-16)
+
+
+### Fixed
+
+* **release:** repair windows builds and Cargo.lock version bump ([#134](https://github.com/wielorzeczownik/pepito-client/issues/134)) ([b2364e9](https://github.com/wielorzeczownik/pepito-client/commit/b2364e938fbfba308adbd54a495f57c83fbe42ef))
+
 ## [3.2.17](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.16...v3.2.17) (2026-12-14)
 
 

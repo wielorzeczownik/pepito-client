@@ -16,6 +16,10 @@ env:
   # renovate: datasource=crate depName=wasm-bindgen-cli
   WASM_BINDGEN_CLI_VERSION: 0.2.130
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   checks:
     name: Checks

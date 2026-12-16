@@ -148,9 +148,11 @@ jobs:
 
       - name: Install cross linker
         if: ${{ matrix.linker }}
+        env:
+          LINKER: ${{ matrix.linker }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y ${{ matrix.linker }}
+          sudo apt-get install -y "$LINKER"
 
       - name: Install musl cross toolchain
         if: ${{ matrix.musl }}
@@ -230,7 +232,9 @@ jobs:
         uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
 
       - name: Publish
-        run: cargo publish --locked -p pepito-client --token ${{ steps.auth.outputs.token }}
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish --locked -p pepito-client
 
   publish-npm:
     name: Publish npm

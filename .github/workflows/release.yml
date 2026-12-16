@@ -272,7 +272,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: js
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Build wasm and the package
         run: make js

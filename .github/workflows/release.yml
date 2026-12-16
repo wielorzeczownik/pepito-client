@@ -164,31 +164,36 @@ jobs:
           cargo build --release --locked --target aarch64-apple-darwin -p pepito-ffi
           cargo build --release --locked --target x86_64-apple-darwin -p pepito-ffi
           mkdir -p dist
-          lipo -create -output "dist/${{ matrix.artifact }}" \
+          lipo -create -output "dist/${MATRIX_ARTIFACT}" \
             target/aarch64-apple-darwin/release/libpepito.dylib \
             target/x86_64-apple-darwin/release/libpepito.dylib
-          file "dist/${{ matrix.artifact }}"
+          file "dist/${MATRIX_ARTIFACT}"
+        env:
+          MATRIX_ARTIFACT: ${{ matrix.artifact }}
 
       - name: Build
         if: ${{ matrix.target != 'universal' }}
         shell: bash
         env:
+          MATRIX_TARGET: ${{ matrix.target }}
+          MATRIX_ARTIFACT: ${{ matrix.artifact }}
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
           RUSTFLAGS: ${{ matrix.musl && '-C target-feature=-crt-static' || '' }}
         run: |
           set -euo pipefail
-          cargo build --release --locked --target "${{ matrix.target }}" -p pepito-ffi
+          cargo build --release --locked --target "${MATRIX_TARGET}" -p pepito-ffi
           mkdir -p dist
-          cp "target/${{ matrix.target }}/release/${{ matrix.artifact }}" dist/
+          cp "target/${MATRIX_TARGET}/release/${MATRIX_ARTIFACT}" dist/
 
       - name: Package
         shell: bash
         env:
+          MATRIX_ARTIFACT: ${{ matrix.artifact }}
           NAME: ${{ matrix.name }}
         run: |
           set -euo pipefail
           cp php/lib/pepito.h LICENSE dist/
-          tar -C dist -czf "pepito-${NAME}.tar.gz" "${{ matrix.artifact }}" pepito.h LICENSE
+          tar -C dist -czf "pepito-${NAME}.tar.gz" "${MATRIX_ARTIFACT}" pepito.h LICENSE
 
       - name: Upload artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -28,6 +28,8 @@ concurrency:
 env:
   # renovate: datasource=crate depName=wasm-bindgen-cli
   WASM_BINDGEN_CLI_VERSION: 0.2.130
+  # renovate: datasource=pypi depName=ziglang
+  ZIG_VERSION: 0.17.1
 
 defaults:
   run:
@@ -88,11 +90,12 @@ jobs:
             os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
             artifact: libpepito.so
+            glibc: '2.35'
           - name: linux-aarch64
             os: ubuntu-22.04
             target: aarch64-unknown-linux-gnu
             artifact: libpepito.so
-            linker: gcc-aarch64-linux-gnu
+            glibc: '2.35'
           - name: linux-x86_64-musl
             os: ubuntu-22.04
             target: x86_64-unknown-linux-musl
@@ -146,13 +149,18 @@ jobs:
           cd crates/ffi
           cbindgen --config ../../cbindgen.toml --crate pepito-ffi --output ../../php/lib/pepito.h
 
-      - name: Install cross linker
-        if: ${{ matrix.linker }}
-        env:
-          LINKER: ${{ matrix.linker }}
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y "$LINKER"
+      - name: Install Zig
+        if: ${{ matrix.glibc }}
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        with:
+          version: ${{ env.ZIG_VERSION }}
+          use-cache: false
+
+      - name: Install cargo-zigbuild
+        if: ${{ matrix.glibc }}
+        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        with:
+          tool: cargo-zigbuild
 
       - name: Install musl cross toolchain
         if: ${{ matrix.musl }}
@@ -180,11 +188,13 @@ jobs:
         env:
           MATRIX_TARGET: ${{ matrix.target }}
           MATRIX_ARTIFACT: ${{ matrix.artifact }}
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+          CARGO_SUBCOMMAND: ${{ matrix.glibc && 'zigbuild' || 'build' }}
+          # cargo-zigbuild links against the glibc version after the dot, whatever the runner has.
+          BUILD_TARGET: ${{ matrix.glibc && format('{0}.{1}', matrix.target, matrix.glibc) || matrix.target }}
           RUSTFLAGS: ${{ matrix.musl && '-C target-feature=-crt-static' || '' }}
         run: |
           set -euo pipefail
-          cargo build --release --locked --target "${MATRIX_TARGET}" -p pepito-ffi
+          cargo "$CARGO_SUBCOMMAND" --release --locked --target "$BUILD_TARGET" -p pepito-ffi
           mkdir -p dist
           cp "target/${MATRIX_TARGET}/release/${MATRIX_ARTIFACT}" dist/
 

@@ -28,6 +28,12 @@ concurrency:
 env:
   # renovate: datasource=crate depName=wasm-bindgen-cli
   WASM_BINDGEN_CLI_VERSION: 0.2.130
+  # renovate: datasource=pypi depName=ziglang
+  ZIG_VERSION: 0.17.1
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   release-please:
@@ -35,16 +41,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
-      pull-requests: write
-      issues: write
+      contents: write # release-please pushes the release branch and tag
+      pull-requests: write # open and merge the release PR
+      issues: write # release-please labels the release PR
     outputs:
       released: ${{ steps.urgent_release.outputs.release_created || steps.release.outputs.release_created }}
       tag: ${{ steps.urgent_release.outputs.tag_name || steps.release.outputs.tag_name }}
-      version: ${{ steps.urgent_release.outputs.version || steps.release.outputs.version }}
     steps:
       - name: Merge release PR
-        if: github.event_name == 'schedule'
+        if: ${{ github.event_name == 'schedule' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -57,7 +62,7 @@ jobs:
 
       - name: Merge release PR for an urgent fix
         id: urgent
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[SECURITY]')
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[SECURITY]') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -66,7 +71,7 @@ jobs:
 
       - name: Release Please after the urgent merge
         id: urgent_release
-        if: steps.urgent.outcome == 'success'
+        if: ${{ steps.urgent.outcome == 'success' }}
         uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
 
   build-library:
@@ -82,21 +87,22 @@ jobs:
       matrix:
         include:
           - name: linux-x86_64
-            os: ubuntu-22.04
+            os: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
             artifact: libpepito.so
+            glibc: '2.35'
           - name: linux-aarch64
-            os: ubuntu-22.04
+            os: ubuntu-24.04
             target: aarch64-unknown-linux-gnu
             artifact: libpepito.so
-            linker: gcc-aarch64-linux-gnu
+            glibc: '2.35'
           - name: linux-x86_64-musl
-            os: ubuntu-22.04
+            os: ubuntu-24.04
             target: x86_64-unknown-linux-musl
             artifact: libpepito.so
             musl: true
           - name: linux-aarch64-musl
-            os: ubuntu-22.04
+            os: ubuntu-24.04
             target: aarch64-unknown-linux-musl
             artifact: libpepito.so
             musl: true
@@ -120,9 +126,11 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
-        with:
-          targets: ${{ matrix.target == 'universal' && 'aarch64-apple-darwin,x86_64-apple-darwin' || matrix.target }}
+        env:
+          TARGETS: ${{ matrix.target == 'universal' && 'aarch64-apple-darwin,x86_64-apple-darwin' || matrix.target }}
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update --target "$TARGETS"
+          rustup default stable
 
       - name: Cache Cargo
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -141,11 +149,18 @@ jobs:
           cd crates/ffi
           cbindgen --config ../../cbindgen.toml --crate pepito-ffi --output ../../php/lib/pepito.h
 
-      - name: Install cross linker
-        if: ${{ matrix.linker }}
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ${{ matrix.linker }}
+      - name: Install Zig
+        if: ${{ matrix.glibc }}
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        with:
+          version: ${{ env.ZIG_VERSION }}
+          use-cache: false
+
+      - name: Install cargo-zigbuild
+        if: ${{ matrix.glibc }}
+        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        with:
+          tool: cargo-zigbuild
 
       - name: Install musl cross toolchain
         if: ${{ matrix.musl }}
@@ -160,35 +175,43 @@ jobs:
           cargo build --release --locked --target aarch64-apple-darwin -p pepito-ffi
           cargo build --release --locked --target x86_64-apple-darwin -p pepito-ffi
           mkdir -p dist
-          lipo -create -output "dist/${{ matrix.artifact }}" \
+          lipo -create -output "dist/${MATRIX_ARTIFACT}" \
             target/aarch64-apple-darwin/release/libpepito.dylib \
             target/x86_64-apple-darwin/release/libpepito.dylib
-          file "dist/${{ matrix.artifact }}"
+          file "dist/${MATRIX_ARTIFACT}"
+        env:
+          MATRIX_ARTIFACT: ${{ matrix.artifact }}
 
       - name: Build
         if: ${{ matrix.target != 'universal' }}
         shell: bash
         env:
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+          MATRIX_TARGET: ${{ matrix.target }}
+          MATRIX_ARTIFACT: ${{ matrix.artifact }}
+          CARGO_SUBCOMMAND: ${{ matrix.glibc && 'zigbuild' || 'build' }}
+          # cargo-zigbuild links against the glibc version after the dot, whatever the runner has.
+          BUILD_TARGET: ${{ matrix.glibc && format('{0}.{1}', matrix.target, matrix.glibc) || matrix.target }}
           RUSTFLAGS: ${{ matrix.musl && '-C target-feature=-crt-static' || '' }}
         run: |
           set -euo pipefail
-          cargo build --release --locked --target "${{ matrix.target }}" -p pepito-ffi
+          cargo "$CARGO_SUBCOMMAND" --release --locked --target "$BUILD_TARGET" -p pepito-ffi
           mkdir -p dist
-          cp "target/${{ matrix.target }}/release/${{ matrix.artifact }}" dist/
+          cp "target/${MATRIX_TARGET}/release/${MATRIX_ARTIFACT}" dist/
 
       - name: Package
         shell: bash
         env:
+          MATRIX_ARTIFACT: ${{ matrix.artifact }}
           NAME: ${{ matrix.name }}
         run: |
           set -euo pipefail
           cp php/lib/pepito.h LICENSE dist/
-          tar -C dist -czf "pepito-${NAME}.tar.gz" "${{ matrix.artifact }}" pepito.h LICENSE
+          tar -C dist -czf "pepito-${NAME}.tar.gz" "${MATRIX_ARTIFACT}" pepito.h LICENSE
 
       - name: Upload artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          if-no-files-found: error
           name: library-${{ matrix.name }}
           path: pepito-${{ matrix.name }}.tar.gz
 
@@ -201,7 +224,7 @@ jobs:
     environment: release
     permissions:
       contents: read
-      id-token: write
+      id-token: write # crates.io trusted publishing
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -210,29 +233,27 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
-
-      - name: Cache Cargo
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
 
       - name: Authenticate with crates.io
         id: auth
         uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
 
       - name: Publish
-        run: cargo publish --locked -p pepito-client --token ${{ steps.auth.outputs.token }}
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish --locked -p pepito-client
 
-  publish-npm:
-    name: Publish npm
+  build-npm:
+    name: Build npm package
     needs: release-please
     if: ${{ needs.release-please.outputs.released == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    environment: release
     permissions:
       contents: read
-      id-token: write
-      packages: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -241,12 +262,9 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Cache Cargo
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update --target wasm32-unknown-unknown
+          rustup default stable
 
       - name: Install wasm-bindgen-cli
         uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
@@ -257,20 +275,53 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
-          registry-url: https://registry.npmjs.org
-          cache: npm
-          cache-dependency-path: js/package-lock.json
 
       - name: Install dependencies
         working-directory: js
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Build wasm and the package
         run: make js
 
-      - name: Publish to npm
+      - name: Pack
         working-directory: js
-        run: npm publish --provenance --access public
+        run: |
+          mkdir -p ../npm
+          npm pack --pack-destination ../npm
+
+      - name: Upload package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: npm/*.tgz
+          if-no-files-found: error
+
+  publish-npm:
+    name: Publish npm
+    needs: [release-please, build-npm]
+    if: ${{ needs.release-please.outputs.released == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # npm provenance
+      packages: write # publish to GitHub Packages
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+          path: npm
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+
+      - name: Publish to npm
+        run: npm publish ./npm/*.tgz --provenance --access public
 
       - name: Configure npm for GitHub Packages
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -280,10 +331,9 @@ jobs:
           scope: '@wielorzeczownik'
 
       - name: Publish to GitHub Packages
-        working-directory: js
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm publish
+        run: npm publish ./npm/*.tgz
 
   publish-release:
     name: Release
@@ -295,9 +345,9 @@ jobs:
       name: release
       url: https://github.com/${{ github.repository }}/releases/tag/${{ needs.release-please.outputs.tag }}
     permissions:
-      contents: write
-      id-token: write
-      attestations: write
+      contents: write # upload assets and publish the draft release
+      id-token: write # sign the provenance attestation
+      attestations: write # store the provenance attestation
     steps:
       - name: Download library artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2

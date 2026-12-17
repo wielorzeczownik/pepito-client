@@ -50,7 +50,7 @@ vendor/bin/phpunit
 php -d ffi.enable=0 vendor/bin/phpunit   # the default backend must not need FFI
 
 npx prettier --check .
-actionlint
+jactionlint
 markdownlint-cli2 "**/*.md" '!CHANGELOG.md'
 ```
 

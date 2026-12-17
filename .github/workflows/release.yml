@@ -38,7 +38,7 @@ defaults:
 jobs:
   release-please:
     name: Release PR
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write # release-please pushes the release branch and tag
@@ -219,7 +219,7 @@ jobs:
     name: Publish crates
     needs: release-please
     if: ${{ needs.release-please.outputs.released == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     environment: release
     permissions:
@@ -250,7 +250,7 @@ jobs:
     name: Build npm package
     needs: release-please
     if: ${{ needs.release-please.outputs.released == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
       contents: read
@@ -300,7 +300,7 @@ jobs:
     name: Publish npm
     needs: [release-please, build-npm]
     if: ${{ needs.release-please.outputs.released == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     environment: release
     permissions:
@@ -339,7 +339,7 @@ jobs:
     name: Release
     needs: [release-please, build-library, publish-crate, publish-npm]
     if: ${{ !cancelled() && !failure() && needs.release-please.outputs.released == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     environment:
       name: release

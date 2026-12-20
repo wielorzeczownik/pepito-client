@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.19](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.18...v3.2.19) (2026-12-20)
+
+
+### Fixed
+
+* **deps:** lock file maintenance ([#145](https://github.com/wielorzeczownik/pepito-client/issues/145)) ([5bfea01](https://github.com/wielorzeczownik/pepito-client/commit/5bfea01172b617d9fdad1959b53e7a5c354c2cf8))
+
 ## [3.2.18](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.17...v3.2.18) (2026-12-16)
 
 

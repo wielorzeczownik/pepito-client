@@ -1,6 +1,6 @@
 {
   "name": "@wielorzeczownik/pepito-client",
-  "version": "3.2.18",
+  "version": "3.2.19",
   "description": "Pepito cat flap API client: live in and out events, current status and archive statistics. Plain TypeScript, with the Rust core as opt-in wasm.",
   "license": "MIT",
   "type": "module",
@@ -64,7 +64,7 @@
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-simple-import-sort": "14.0.0",
     "eslint-plugin-sonarjs": "4.2.3",
-    "eslint-plugin-unicorn": "81.0.2",
+    "eslint-plugin-unicorn": "80.0.0",
     "jiti": "2.7.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3",

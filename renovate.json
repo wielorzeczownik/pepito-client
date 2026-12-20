@@ -23,7 +23,7 @@
     },
     {
       "matchPackageNames": ["laravel/pint"],
-      "allowedVersions": "<1.30.5"
+      "allowedVersions": "<1.31.0"
     },
     {
       "matchPackageNames": ["phpunit/phpunit"],

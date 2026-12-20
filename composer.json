@@ -61,7 +61,7 @@
         "class": "Pepito\\Installer\\LibraryInstallerPlugin"
     },
     "require-dev": {
-        "laravel/pint": "1.30.4",
+        "laravel/pint": "1.30.7",
         "nyholm/psr7": "1.8.3",
         "phpunit/phpunit": "11.5.58"
     },

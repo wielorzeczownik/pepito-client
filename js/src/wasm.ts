@@ -16,11 +16,11 @@ const wasmModule = { loaded: false };
 
 // UMD build has no import.meta, so remember the script's URL while it loads
 // (currentScript is gone by the time init() runs).
-const script =
-  typeof document === 'undefined'
-    ? undefined
-    : (document.currentScript as HTMLScriptElement | null);
-const scriptUrl = script?.src;
+const scriptUrl =
+  typeof document !== 'undefined' &&
+  document.currentScript instanceof HTMLScriptElement
+    ? document.currentScript.src
+    : undefined;
 
 function ready(): void {
   if (!wasmModule.loaded) {

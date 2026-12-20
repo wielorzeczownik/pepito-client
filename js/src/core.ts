@@ -92,6 +92,7 @@ export class Tracker {
   /**
   A snapshot that does not parse means a fresh tracker.
   */
+  // eslint-disable-next-line unicorn/no-null -- localStorage.getItem() returns null
   constructor(snapshot?: string | null) {
     if (snapshot === undefined || snapshot === null) {
       return;

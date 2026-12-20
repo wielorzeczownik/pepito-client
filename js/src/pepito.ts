@@ -175,12 +175,12 @@ export class Pepito extends EventTarget {
   ): void;
   override addEventListener(
     type: string,
-    listener: EventListenerOrEventListenerObject | null,
+    listener: Parameters<EventTarget['addEventListener']>[1],
     options?: boolean | AddEventListenerOptions
   ): void;
   override addEventListener(
     type: string,
-    listener: EventListenerOrEventListenerObject | null,
+    listener: Parameters<EventTarget['addEventListener']>[1],
     options?: boolean | AddEventListenerOptions
   ): void {
     super.addEventListener(type, listener, options);

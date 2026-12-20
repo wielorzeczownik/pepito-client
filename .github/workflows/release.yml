@@ -16,7 +16,7 @@ on:
       - 'cbindgen.toml'
       - 'Makefile'
   schedule:
-    - cron: '0 12 * * 1'
+    - cron: '0 18 * * 0'
   workflow_dispatch:
 
 permissions: {}

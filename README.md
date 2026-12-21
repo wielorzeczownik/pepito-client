@@ -16,7 +16,7 @@ A client for the [Pepito API](https://github.com/Clement87/Pepito-API), the feed
 | ------------------------------------------------------------------------------------------------ | -------- | ---------------- | ----------------- | ---------------------------------------------- |
 | [`pepito-client`](https://crates.io/crates/pepito-client)                                        | Rust     | Rust             | -                 | [crates/core/README.md](crates/core/README.md) |
 | [`@wielorzeczownik/pepito-client`](https://www.npmjs.com/package/@wielorzeczownik/pepito-client) | JS / TS  | plain TypeScript | Rust through wasm | [js/README.md](js/README.md)                   |
-| [`wielorzeczownik/pepito-client`](https://packagist.org/packages/wielorzeczownik/pepito-client)  | PHP 8.2+ | plain PHP        | Rust through FFI  | [php/README.md](php/README.md)                 |
+| [`wielorzeczownik/pepito-client`](https://packagist.org/packages/wielorzeczownik/pepito-client)  | PHP 8.3+ | plain PHP        | Rust through FFI  | [php/README.md](php/README.md)                 |
 
 The npm and Composer packages need nothing native by default. The Rust backend is there if you want it, through `@wielorzeczownik/pepito-client/wasm` or `Client::withFfi()`.
 

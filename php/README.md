@@ -8,7 +8,7 @@
   <a href="https://www.php.net"><img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP"/></a>
 </p>
 
-A [Pepito API](https://github.com/Clement87/Pepito-API) client in plain PHP. It needs PHP 8.2+ with the `curl` extension and nothing else. The Rust core through FFI is available as an opt-in, see [FFI](#ffi).
+A [Pepito API](https://github.com/Clement87/Pepito-API) client in plain PHP. It needs PHP 8.3+ with the `curl` extension and nothing else. The Rust core through FFI is available as an opt-in, see [FFI](#ffi).
 
 ```sh
 composer require wielorzeczownik/pepito-client

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9a5723ea8cacd19ff3e84f425ea2b357",
+    "content-hash": "e619c2e43bc0f5c83037bb9d3aea4144",
     "packages": [
         {
             "name": "psr/clock",
@@ -376,16 +376,16 @@
     "packages-dev": [
         {
             "name": "laravel/pint",
-            "version": "v1.30.7",
+            "version": "v1.33.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/pint.git",
-                "reference": "87ef1ac58a75f35bc233d6e1fd7af0ae2735f5bd"
+                "reference": "56b81ee527ee7478615b53ac5c344839f8a9f131"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/pint/zipball/87ef1ac58a75f35bc233d6e1fd7af0ae2735f5bd",
-                "reference": "87ef1ac58a75f35bc233d6e1fd7af0ae2735f5bd",
+                "url": "https://api.github.com/repos/laravel/pint/zipball/56b81ee527ee7478615b53ac5c344839f8a9f131",
+                "reference": "56b81ee527ee7478615b53ac5c344839f8a9f131",
                 "shasum": ""
             },
             "require": {
@@ -393,19 +393,19 @@
                 "ext-mbstring": "*",
                 "ext-tokenizer": "*",
                 "ext-xml": "*",
-                "php": "^8.2.0"
+                "php": "^8.3.0"
             },
             "require-dev": {
-                "composer/semver": "^3.6.1",
+                "composer/semver": "^3.6.2",
                 "friendsofphp/php-cs-fixer": "^3.95.33",
-                "illuminate/view": "^12.77.0",
+                "illuminate/view": "^13.47.0",
                 "larastan/larastan": "^3.16.0",
-                "laravel-zero/framework": "^12.1.0",
+                "laravel-zero/framework": "^13.1.0",
                 "laravel/agent-detector": "^2.0.5",
                 "laravel/prompts": "^0.3.29",
                 "mockery/mockery": "^1.6.15",
                 "nunomaduro/termwind": "^2.4.1",
-                "pestphp/pest": "^3.8.7"
+                "pestphp/pest": "^4.7.8"
             },
             "bin": [
                 "builds/pint"
@@ -442,8 +442,8 @@
                 "issues": "https://github.com/laravel/pint/issues",
                 "source": "https://github.com/laravel/pint"
             },
-            "time": "2026-12-14T18:03:27+00:00",
-            "published-time": "2026-12-14T18:10:59+00:00"
+            "time": "2026-12-15T22:50:58+00:00",
+            "published-time": "2026-12-15T22:54:23+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -2321,7 +2321,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.2",
+        "php": ">=8.3",
         "ext-json": "*",
         "ext-curl": "*",
         "ext-phar": "*",
@@ -2331,7 +2331,7 @@
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "8.2.33"
+        "php": "8.3.38"
     },
     "plugin-api-version": "2.11.0"
 }

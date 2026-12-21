@@ -229,7 +229,7 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: '8.2'
+          php-version: '8.3'
           extensions: ffi, json, curl
           ini-values: ffi.enable=1
           coverage: none

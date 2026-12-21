@@ -23,7 +23,7 @@
     },
     {
       "matchPackageNames": ["phpunit/phpunit"],
-      "allowedVersions": "<12.0.0"
+      "allowedVersions": "<13.0.0"
     }
   ]
 }

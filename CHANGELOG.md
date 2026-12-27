@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.3.0](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.19...v3.3.0) (2026-12-25)
+
+
+### Added
+
+* **php:** require php 8.3 ([#157](https://github.com/wielorzeczownik/pepito-client/issues/157)) ([1af8986](https://github.com/wielorzeczownik/pepito-client/commit/1af898696e8d4227ddd177004eb0e8058c137f9b))
+
+
+### Fixed
+
+* **deps:** lock file maintenance ([#154](https://github.com/wielorzeczownik/pepito-client/issues/154)) ([4910b00](https://github.com/wielorzeczownik/pepito-client/commit/4910b00310ce21f6565966295a7a399d5e508f7f))
+* **deps:** update rust crate serde to 1.0.230 ([#150](https://github.com/wielorzeczownik/pepito-client/issues/150)) ([02ca45e](https://github.com/wielorzeczownik/pepito-client/commit/02ca45e89cd76e246363e1dd05d1a3a4c748033f))
+
 ## [3.2.19](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.18...v3.2.19) (2026-12-20)
 
 

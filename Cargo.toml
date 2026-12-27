@@ -3,14 +3,14 @@ resolver = "2"
 members = ["crates/core", "crates/ffi", "crates/wasm"]
 
 [workspace.package]
-version = "3.2.19"
+version = "3.3.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT"
 repository = "https://github.com/wielorzeczownik/pepito-client"
 
 [workspace.dependencies]
-pepito-client = { path = "crates/core", version = "3.2.19" }
+pepito-client = { path = "crates/core", version = "3.3.0" }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 

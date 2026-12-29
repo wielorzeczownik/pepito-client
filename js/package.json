@@ -1,6 +1,6 @@
 {
   "name": "@wielorzeczownik/pepito-client",
-  "version": "3.3.0",
+  "version": "3.3.1",
   "description": "Pepito cat flap API client: live in and out events, current status and archive statistics. Plain TypeScript, with the Rust core as opt-in wasm.",
   "license": "MIT",
   "type": "module",

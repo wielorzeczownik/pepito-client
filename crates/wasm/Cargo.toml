@@ -17,7 +17,7 @@ serde.workspace = true
 
 wasm-bindgen = "=0.2.131"
 serde-wasm-bindgen = "0.6.5"
-js-sys = "0.3.107"
+js-sys = "0.3.108"
 
 [lints]
 workspace = true

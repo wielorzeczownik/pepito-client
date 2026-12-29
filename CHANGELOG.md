@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.3.1](https://github.com/wielorzeczownik/pepito-client/compare/v3.3.0...v3.3.1) (2026-12-29)
+
+
+### Fixed
+
+* **deps:** update rust crate js-sys to 0.3.108 ([#167](https://github.com/wielorzeczownik/pepito-client/issues/167)) ([7861133](https://github.com/wielorzeczownik/pepito-client/commit/78611334fc8bd880d3de82610dd0d4266387f614))
+* **deps:** update wasm-bindgen to v0.2.131 ([#168](https://github.com/wielorzeczownik/pepito-client/issues/168)) ([1bc8dbb](https://github.com/wielorzeczownik/pepito-client/commit/1bc8dbb29e30ffbb98dd1ea12a45376b3f5e4726))
+
 ## [3.3.0](https://github.com/wielorzeczownik/pepito-client/compare/v3.2.19...v3.3.0) (2026-12-25)
 
 

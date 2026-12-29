@@ -58,7 +58,7 @@ That needs [cbindgen](https://github.com/mozilla/cbindgen) and wasm-bindgen-cli 
 
 ```sh
 cargo install cbindgen
-cargo install wasm-bindgen-cli --version 0.2.130
+cargo install wasm-bindgen-cli --version 0.2.131
 ```
 
 ## Disclaimer

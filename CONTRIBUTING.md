@@ -14,7 +14,7 @@ If you only know one of the three languages, that's fine. Open the PR with the p
 git clone https://github.com/wielorzeczownik/pepito-client.git
 cd pepito-client
 cargo install cbindgen
-cargo install wasm-bindgen-cli --version 0.2.130   # must match crates/wasm/Cargo.toml down to the patch
+cargo install wasm-bindgen-cli --version 0.2.131   # must match crates/wasm/Cargo.toml down to the patch
 composer install
 cargo test --workspace --locked
 make wasm    # the wasm build for js/, needed by the JS parity tests
